@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แบบทดสอบบุคลิกภาพ 16 แบบ</title>
+<meta name="claude:search" content="Thai-language 16-type personality quiz in the style of MBTI (unofficial). Pick a 20- or 36-question version, choose between two statements on a four-step scale, and get a four-letter type with a score for each dimension. A coral shophouse with 16 shuttered windows closes window by window as you answer. Also a reader for all 16 types: แบบทดสอบ MBTI, personality test, 16 personalities quiz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Chonburi&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sky:light-dark(#ffcf4a,#0b2b30);--far:light-dark(#f8bd2f,#103a40);--street:light-dark(#2b1410,#051518);
+--ink:light-dark(#2b1410,#fff1dc);--paper:light-dark(#fff,#0f2226);
+--wall:light-dark(#f26a4f,#b34631);--wall2:light-dark(#d64f36,#8c3222);--trim:light-dark(#fff,#f4dfc6);
+--sh:light-dark(#0b6a6e,#0c5a5e);--sh2:light-dark(#084f52,#083f43);
+--act:light-dark(#0b6a6e,#ffcf4a);--onact:light-dark(#fff,#2b1410);--line:light-dark(#2b141033,#fff1dc3d);
+--lift:light-dark(0 12px 28px -14px #2b141066,0 12px 28px -14px #000c);--lift2:light-dark(0 18px 36px -14px #2b141080,0 18px 36px -14px #000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 Anuphan,"Noto Sans Thai",Thonburi,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}h1,h2,.code{font-family:Chonburi,"Noto Serif Thai",serif;font-weight:400;line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:18px;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;min-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}[hidden]{display:none!important}
+.go,.alt{border-radius:8px;padding:9px 18px;font-weight:600;border:2px solid var(--act)}.go{background:var(--act);color:var(--onact)}.alt{border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}small{font-size:14px;line-height:1.55}
+main{display:flex;flex-direction:column}.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2{font-family:Anuphan,"Noto Sans Thai",sans-serif;font-weight:700;line-height:1.22}.code{font-family:Chonburi,"Noto Serif Thai",serif;font-weight:400}
+h1{font-size:clamp(34px,5vw,58px)}
+.go,.alt{border-radius:999px;padding:9px 22px;transition:transform .18s,box-shadow .18s}.go{box-shadow:var(--lift)}
+.pick{gap:14px}.pick button{position:relative;border-radius:18px;padding:18px 20px 16px;box-shadow:var(--lift);transition:transform .18s,box-shadow .18s;border:2px solid var(--act)}
+.pick button::after{content:"→";position:absolute;top:14px;inset-inline-end:18px;font-size:22px;font-weight:700;transition:transform .18s}
+#startS{background:var(--paper);color:var(--ink)}
+.perks{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;font-size:14px;font-weight:600}.perks li{padding:4px 12px;border-radius:999px;background:light-dark(#fff8,#0f222699);border:1px solid var(--line)}
+.scale button{border-radius:14px;transition:transform .15s}.pair p{border-radius:18px;box-shadow:var(--lift)}.bar{border-radius:99px}
+#chips button{border-radius:999px;min-height:44px;transition:transform .15s,background .15s}
+.big{border-radius:24px 24px 0 0}
+@media(hover:hover){.go:hover,.alt:hover{transform:translateY(-2px);box-shadow:var(--lift2)}.pick button:hover{transform:translateY(-3px);box-shadow:var(--lift2)}.pick button:hover::after{transform:translateX(4px)}.scale button:hover,#chips button:hover{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app" data-view="home">
+
+<style>
+.stage{position:relative;background:linear-gradient(var(--sky) calc(100% - 46px),var(--street) 0);padding:34px max(5vw,16px) 22px;overflow:clip}
+.far{position:absolute;left:0;right:0;bottom:46px;width:100%;height:62%;fill:var(--far)}
+.stage>.in{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(22px,4vw,64px);align-items:end}
+.panel{align-self:center;padding-bottom:46px;display:grid;gap:20px}
+.panel section{display:grid;gap:20px}.lead{font-size:18px;max-width:34em}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:480px}
+.pick button{display:grid;gap:2px;text-align:start;padding:14px 16px;border-radius:10px;background:var(--act);color:var(--onact);line-height:1.4}
+.pick b{font:400 25px/1.3 Chonburi,serif}
+.house{justify-self:center;width:100%;max-width:452px}.house svg{display:block;width:100%}
+.wall{background:var(--wall);border-inline:7px solid var(--trim);padding:8px 5px 2px;box-shadow:inset 16px 0 0 var(--wall2)}
+#wins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 0;padding-inline-start:12px}
+.win{padding:2px 0 4px;display:grid;justify-items:center;gap:4px;line-height:1}
+.win b{font-size:13px;font-weight:700;background:var(--trim);color:#2b1410;border-radius:3px;padding:3px 6px}
+.hole{position:relative;display:block;width:54%;aspect-ratio:60/78}
+.hole svg,.big svg{width:100%;height:100%;display:block;background:light-dark(#ffe7a6,#ffd98a);border-radius:50% 50% 0 0/26% 26% 0 0;border:3px solid var(--trim);border-bottom-width:5px}
+.hole i{position:absolute;top:0;bottom:2px;width:50%;border:2px solid var(--sh2);background:repeating-linear-gradient(var(--sh) 0 3px,var(--sh2) 3px 5px);transition:transform .45s ease}
+.hole i:nth-of-type(1){left:0;transform-origin:left;transform:scaleX(-.72);border-radius:90% 0 0 0/26% 0 0 0}
+.hole i:nth-of-type(2){right:0;transform-origin:right;transform:scaleX(-.72);border-radius:0 90% 0 0/0 26% 0 0}
+.shut i:nth-of-type(n){transform:none}.win:hover:enabled b,.win[aria-pressed=true] b{background:#2b1410;color:#fff}
+.win:disabled{cursor:default}
+.who .hd{transform-origin:26px 58px;animation:sway 5s ease-in-out var(--d) infinite}.who .ey{transform-origin:26px 46px;animation:blink 4.6s var(--d) infinite}.who .pr{animation:bob 3s ease-in-out var(--d) infinite}
+.win:hover:enabled .who .hd,.big .who .hd{animation:hop 1.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}@keyframes blink{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-3px)}}@keyframes hop{0%,100%{transform:none}30%{transform:translateY(-2.5px) rotate(-3deg)}60%{transform:translateY(0) rotate(3deg)}}[data-view=quiz] .win b{visibility:hidden}
+@media(max-width:640px){.stage{padding-top:22px}.stage>.in{grid-template-columns:minmax(0,1fr)}.panel{padding-bottom:0}.house{max-width:380px}[data-view=quiz] .house{max-width:270px}}
+</style>
+<div class="stage">
+<svg class="far" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 380V170h90v-40l45-26 45 26v40h60V90h130v60h40V60h20V30h12v30h88v130h70v-60c0-26 28-44 60-44s60 18 60 44v60h50V70h110v80h50v-30l60-34 60 34v80h50V110h100v270z"/></svg>
+<div class="in">
+<div class="panel">
+
+<section id="home">
+<h1>คุณอยู่ห้องไหน ในตึก 16 บุคลิก?</h1>
+<p class="lead">แบบทดสอบบุคลิกภาพ 16 แบบตามแนว MBTI ตอบแต่ละข้อแล้วดูหน้าต่างที่ไม่ใช่คุณทยอยปิดลง จนเหลือห้องเดียวที่เป็นคุณ</p>
+<div class="pick">
+<button id="startF"><b>36 ข้อ</b><span>ฉบับเต็ม ราว 6&nbsp;นาที</span></button>
+<button id="startS"><b>20 ข้อ</b><span>ฉบับสั้น ราว 3&nbsp;นาที</span></button>
+</div>
+<ul class="perks"><li>ไม่ต้องสมัคร</li><li>ฟรี</li><li>รู้ผลทันที</li></ul>
+<div class="row" id="resumeRow" hidden><button class="alt" id="resume"></button></div>
+<small>เลือกตามที่คุณเป็นบ่อยที่สุด ไม่ใช่ที่อยากเป็น คำถามเขียนขึ้นใหม่สำหรับเว็บนี้ ไม่ใช่แบบทดสอบ MBTI® ฉบับทางการ</small>
+</section>
+
+<style>
+#quiz{gap:16px}.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--act);transition:width .3s}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:600}.top button,.foot button{padding:0 4px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+#stem{min-height:2.6em;display:flex;align-items:end;font-size:clamp(25px,3vw,34px)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair p{background:var(--paper);border-radius:10px;padding:14px 16px;min-height:6.8em;line-height:1.55;font-weight:500;font-size:18px;display:grid;align-items:center}
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.scale button{border-radius:8px;border:2px solid var(--act);background:var(--paper);padding:8px 4px;min-height:58px;line-height:1.3;font-weight:600;font-size:15px}
+.scale button:nth-child(1),.scale button:nth-child(4){background:var(--act);color:var(--onact)}
+.scale button[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}
+.foot{display:flex;justify-content:space-between;align-items:center;min-height:44px;gap:10px}
+@media(pointer:coarse){.keys{display:none}}
+@media(max-width:640px){.pair p{padding:12px;font-size:16px;min-height:8.6em}}
+</style>
+<section id="quiz" hidden>
+<div class="top"><span id="count"></span><button id="quit">พักไว้ก่อน</button></div>
+<div class="bar" role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" id="prog"><i id="fill"></i></div>
+<h2 id="stem" aria-live="polite"></h2>
+<div class="pair"><p id="optA"></p><p id="optB"></p></div>
+<div class="scale" id="scale">
+<button aria-describedby="optA">ซ้ายเลย</button><button aria-describedby="optA">ค่อนไปทางซ้าย</button><button aria-describedby="optB">ค่อนไปทางขวา</button><button aria-describedby="optB">ขวาเลย</button>
+</div>
+<div class="foot"><button id="back">ย้อนกลับ</button><small class="keys">กดปุ่ม 1 ถึง 4 บนแป้นพิมพ์ได้</small><button id="next" hidden>ข้อถัดไป</button></div>
+</section>
+
+<style>
+#result{gap:16px}#result .code{font-size:clamp(68px,10vw,118px);line-height:1;letter-spacing:.02em}
+#rname{font-size:clamp(25px,3vw,34px)}
+.ax{display:grid;grid-template-columns:4.6em minmax(0,1fr) 4.6em;gap:4px 10px;align-items:center;font-size:15px;line-height:1.35}
+.ax b{font:400 22px/1.2 Chonburi,serif}.ax span:last-of-type{text-align:end}.ax .off{opacity:.72}
+.ax div{position:relative;height:18px;border-radius:9px;background:var(--line);overflow:hidden}
+.ax div i{position:absolute;top:0;bottom:0;background:var(--act)}.ax div::after{content:"";position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:var(--ink)}
+#bars{display:grid;gap:12px}#near{display:grid;gap:8px}#copied{white-space:pre-line;user-select:all}
+</style>
+<section id="result" hidden>
+<div><p>ห้องที่ยังเปิดอยู่คือ</p><h1 class="code" id="rcode" tabindex="-1"></h1><h2 id="rname"></h2></div>
+<div id="bars"></div>
+<div id="near"></div>
+<div class="row"><button class="go" id="more" hidden>ตอบเพิ่ม 16 ข้อให้ครบฉบับเต็ม</button><button class="go" id="copy">คัดลอกผล</button><button class="alt" id="edit">แก้คำตอบ</button><button class="alt" id="again">เริ่มใหม่</button></div>
+<small id="copied" role="status"></small>
+</section>
+</div>
+
+<div class="house" id="house">
+<svg viewBox="0 0 400 92" aria-hidden="true"><path d="M14 92V72h38c0-20 16-30 42-30 28 0 30-34 106-34s78 34 106 34c26 0 42 10 42 30h38v20z" fill="var(--wall)" stroke="var(--trim)" stroke-width="7"/><path d="M14 92V72h38c0-20 16-30 42-30 6 0 11-1 15-4v54z" fill="var(--wall2)"/><circle cx="200" cy="50" r="27" fill="var(--trim)"/><circle cx="200" cy="50" r="22" fill="none" stroke="var(--sh)" stroke-width="2"/><text x="200" y="59" text-anchor="middle" font-family="Chonburi,serif" font-size="25" fill="#2b1410">16</text><path d="M0 80h400v12H0z" fill="var(--trim)"/><path d="M8 92h384" stroke="var(--wall2)" stroke-width="3"/></svg>
+<div class="wall"><div id="wins"></div></div>
+<svg viewBox="0 0 400 112" aria-hidden="true"><defs><pattern id="aw" width="40" height="34" patternUnits="userSpaceOnUse"><path d="M0 0h20v22a10 9 0 0 1-20 0z" fill="var(--trim)"/><path d="M20 0h20v22a10 9 0 0 1-20 0z" fill="var(--sh)"/></pattern></defs><path d="M6 0h388v104H6z" fill="var(--wall2)"/><path d="M34 104V58a38 26 0 0 1 76 0v46zM290 104V58a38 26 0 0 1 76 0v46z" fill="#2b1410"/><path d="M42 98V62a30 20 0 0 1 60 0v36zM298 98V62a30 20 0 0 1 60 0v36z" fill="light-dark(#ffe7a6,#ffd98a)"/><path d="M72 42v56M42 72h60M328 42v56M298 72h60" stroke="#2b1410" stroke-width="3"/><path d="M144 104V46h112v58z" fill="var(--trim)"/><path d="M152 104V52h23v52zM177 104V52h22v52zM201 104V52h22v52zM225 104V52h23v52z" fill="var(--sh)"/><path d="M157 60h13v18h-13zM182 60h12v18h-12zM206 60h12v18h-12zM230 60h13v18h-13z" fill="var(--sh2)"/><path d="M6 0h388v10H6z" fill="var(--street)" opacity=".28"/><path d="M0 0h400v32H0z" fill="url(#aw)"/><path d="M0 102h400v10H0z" fill="var(--trim)"/><g><path d="M120 84h18l-3 18h-12z" fill="#ffcf4a"/><path d="M129 85c-14-4-14-18-10-24 7 5 9 10 10 16 0-10 4-17 10-20 3 10 0 22-10 28z" fill="#3f8f4a"/><path d="M262 84h18l-3 18h-12z" fill="#ffcf4a"/><path d="M271 85c-13-3-15-14-12-21 7 3 11 8 12 14 0-11 4-19 9-22 4 11 1 24-9 29z" fill="#3f8f4a"/></g></svg>
+</div>
+</div>
+</div>
+
+<style>
+.dims{background:var(--wall);color:light-dark(#2b1410,#fff1dc)}.dims .in{display:grid;gap:26px}
+.dim{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px 18px;align-items:center;border-top:2px solid currentColor;padding-top:14px}
+.dim h3{grid-column:1/-1}.dim .code{font-size:52px;line-height:1}.dim>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;line-height:1.5}
+.dim>div:last-child{grid-template-columns:minmax(0,1fr) auto;text-align:end}
+@media(max-width:640px){.dim{grid-template-columns:repeat(2,minmax(0,1fr))}.dim>span{display:none}.dim>div,.dim>div:last-child{display:block}.dim>div:last-child{display:flex;flex-direction:column-reverse;justify-content:flex-end;align-items:flex-end;align-self:start}.dim>div:first-of-type{align-self:start}}
+[data-view=quiz] .band{display:none}[data-view=result] .dims{order:1}
+</style>
+<section class="band dims"><div class="in">
+<h2>ตัวอักษร 4 ตัวมาจาก 4 คำถาม</h2>
+<div class="dim"><h3>ชาร์จพลังจากไหน</h3><div><span class="code">E</span><p>จากผู้คนและกิจกรรมรอบตัว มักคิดออกมาเป็นคำพูด</p></div><span>หรือ</span><div><p>จากเวลาส่วนตัวและโลกข้างใน มักคิดให้จบก่อนพูด</p><span class="code">I</span></div></div>
+<div class="dim"><h3>รับข้อมูลแบบไหน</h3><div><span class="code">S</span><p>เริ่มจากข้อเท็จจริง รายละเอียด และสิ่งที่เคยทำมา</p></div><span>หรือ</span><div><p>เริ่มจากภาพรวม ความหมาย และสิ่งที่อาจเกิดขึ้น</p><span class="code">N</span></div></div>
+<div class="dim"><h3>ตัดสินใจจากอะไร</h3><div><span class="code">T</span><p>จากเหตุผลและเกณฑ์ที่ใช้ได้กับทุกคน</p></div><span>หรือ</span><div><p>จากคุณค่าและผลที่เกิดกับแต่ละคน</p><span class="code">F</span></div></div>
+<div class="dim"><h3>ใช้ชีวิตจังหวะไหน</h3><div><span class="code">J</span><p>ชอบให้มีแผนและปิดเรื่องให้จบ</p></div><span>หรือ</span><div><p>ชอบเปิดทางเลือกไว้และปรับตามสถานการณ์</p><span class="code">P</span></div></div>
+</div></section>
+
+<style>
+.read .in{display:grid;gap:24px}#chips{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+#chips button{border:2px solid var(--act);border-radius:8px;font-weight:700;font-size:16px}#chips [aria-pressed=true]{background:var(--act);color:var(--onact)}
+.card{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start}
+.big{position:sticky;top:20px;background:var(--wall);padding:26px 40px 22px;border-bottom:12px solid var(--wall2)}.big svg{border-width:7px;border-bottom-width:12px;height:auto;aspect-ratio:60/78}
+.txt{display:grid;gap:20px}.txt .code{font-size:clamp(52px,7vw,78px);line-height:1}.txt .lead{font-size:19px;max-width:38em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}.two ul{padding-inline-start:1.1em}.two li{margin-block:4px}.two>div{border-top:3px solid var(--act);padding-top:10px}
+.fn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0;list-style:none}.fn li{line-height:1.45;font-size:15px}.fn b{display:block;font:400 30px/1.3 Chonburi,serif}
+@media(max-width:640px){.card{grid-template-columns:minmax(0,1fr)}.big{position:static;padding:20px 28vw 16px}.two{grid-template-columns:minmax(0,1fr)}.fn{grid-template-columns:repeat(2,minmax(0,1fr))}#chips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="band read" id="read"><div class="in">
+<h2 id="readT">รู้จักทั้ง 16 แบบ</h2>
+<div id="chips"></div>
+<div class="card" id="card" aria-live="polite"></div>
+</div></section>
+
+<style>footer{background:var(--street);color:#fff1dc}footer .in{display:grid;gap:8px}footer p{max-width:62em;font-size:15px}</style>
+</main>
+<footer class="band"><div class="in">
+<p>ใช้เพื่อรู้จักตัวเองและชวนกันคุย ไม่เหมาะกับการคัดคนเข้าทำงานหรือวินิจฉัยทางจิตวิทยา ผลอาจเปลี่ยนเมื่อทำซ้ำ โดยเฉพาะมิติที่คะแนนใกล้กึ่งกลาง</p>
+<p>คำตอบเก็บอยู่ในเบราว์เซอร์ของคุณเท่านั้น MBTI® เป็นเครื่องหมายการค้าของเจ้าของสิทธิ์ เว็บนี้ไม่ได้เกี่ยวข้องหรือได้รับการรับรองจากผู้จัดทำ MBTI</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),AX=['EI','SN','TF','JP'];
+// แต่ละข้อ: [สถานการณ์, ฝั่ง E/S/T/J, ฝั่ง I/N/F/P] — ฉบับสั้นใช้ 5 ข้อแรกของแต่ละมิติ
+const Q=[[
+['วันหยุดที่ได้ชาร์จพลังจริง ๆ','ออกไปเจอเพื่อน หรือไปที่ที่คนคึกคัก','อยู่เงียบ ๆ กับตัวเอง หรือกับคนสนิทไม่กี่คน'],
+['เวลาต้องคิดเรื่องยาก','ได้คุยกับใครสักคนแล้วความคิดจะชัดขึ้น','คิดเองจนตกผลึกก่อน แล้วค่อยเล่าให้คนอื่นฟัง'],
+['ไปงานที่ไม่รู้จักใครเลย','เดินไปทักคนอื่นก่อนได้สบาย ๆ','หามุมสังเกตการณ์ก่อน หรือรอให้มีคนมาชวนคุย'],
+['ในที่ประชุม','พูดไปคิดไป เสนอสดได้เลย','ฟังให้ครบก่อน แล้วพูดเฉพาะเรื่องที่คิดมาแล้ว'],
+['มีเรื่องน่าตื่นเต้นเกิดขึ้น','อยากเล่าให้หลาย ๆ คนรู้ทันที','ดีใจเงียบ ๆ หรือบอกแค่คนสองคน'],
+['เรื่องเพื่อน','รู้จักคนกว้าง คุยได้กับหลายกลุ่ม','มีไม่กี่คน แต่รู้จักกันลึก'],
+['โทรศัพท์ดังโดยไม่ได้นัด','รับเลย คุยกันเร็วดี','ปล่อยไว้ก่อน แล้วพิมพ์ตอบทีหลัง'],
+['หลังงานเลี้ยงที่สนุกมาก','ยังอยากไปต่ออีกที่','สนุกนะ แต่อยากกลับไปพักแล้ว'],
+['บรรยากาศทำงานที่ชอบ','มีคนเดินผ่านไปมา ชวนกันคุยได้','มุมสงบที่ไม่มีใครขัดจังหวะ']],[
+['ก่อนเริ่มทำสิ่งที่ไม่เคยทำ','อยากได้ขั้นตอนและตัวอย่างจริง','อยากเข้าใจภาพรวมและเหตุผลเบื้องหลัง'],
+['เล่าเรื่องที่เพิ่งเจอมา','เล่าตามลำดับ ใครทำอะไร ที่ไหน','เล่าว่าเรื่องนี้หมายความว่าอะไร หรือทำให้นึกถึงอะไร'],
+['ตอนใจลอย มักคิดถึง','สิ่งที่ต้องทำ หรือสิ่งที่เพิ่งเกิดขึ้น','ความเป็นไปได้ต่าง ๆ ที่ยังไม่เกิด'],
+['เจอปัญหาที่เคยมีคนแก้มาแล้ว','ใช้วิธีที่พิสูจน์แล้วว่าได้ผล','ลองวิธีใหม่ เผื่อจะดีกว่าเดิม'],
+['เข้าร้านกาแฟเปิดใหม่ แล้วจำอะไรได้ก่อน','รายละเอียด เช่น สีผนัง กลิ่น เมนู ราคา','ความรู้สึกหรือแนวคิดโดยรวมของร้าน'],
+['คนที่คุยด้วยแล้วเพลิน','คนที่เล่าประสบการณ์จริง เอาไปใช้ต่อได้','คนที่ชวนคุยไอเดีย หรือคำถามแบบ “ถ้าเกิดว่า…”'],
+['เวลาคาดเดาว่าเรื่องจะเป็นยังไงต่อ','ดูจากข้อมูลและสิ่งที่เคยเกิดขึ้น','ใช้ลางสังหรณ์ว่าเรื่องกำลังไปทางไหน'],
+['งานที่ทำแล้วลืมเวลา','งานที่ลงมือแล้วเห็นผลเป็นชิ้นเป็นอัน','งานที่ได้คิดอะไรใหม่ แม้ยังไม่รู้ว่าจะออกมาแบบไหน'],
+['เวลาฟังคนอื่นพูด','เข้าใจตามที่เขาพูด','มองหาความหมายระหว่างบรรทัด']],[
+['เพื่อนมาปรึกษาปัญหา','ช่วยวิเคราะห์ว่าปัญหาอยู่ตรงไหน แก้ยังไง','รับฟังให้เขารู้สึกดีขึ้นก่อน'],
+['ต้องให้ความเห็นกับงานที่ยังไม่ดี','บอกตรง ๆ ว่าตรงไหนต้องแก้','เริ่มจากส่วนที่ดี แล้วค่อยพูดถึงจุดที่ควรแก้'],
+['ตัดสินใจเรื่องที่กระทบหลายคน','ใช้เกณฑ์เดียวกันกับทุกคน','ดูสถานการณ์ของแต่ละคนประกอบ'],
+['เวลาเห็นไม่ตรงกัน อะไรสำคัญกว่า','ได้ข้อสรุปที่ถูกต้อง','รักษาความสัมพันธ์ไว้ได้'],
+['คำชมที่ได้ยินแล้วดีใจที่สุด','“เก่งมาก คิดได้ยังไง”','“ขอบคุณนะ มีเธออยู่แล้วอุ่นใจ”'],
+['เลือกคนเข้าทีม','คนที่ฝีมือดีที่สุด แม้จะเข้ากับคนยากหน่อย','คนที่เข้ากับทีมได้ดี แม้ฝีมือยังต้องฝึก'],
+['ดูหนังที่ตัวละครตัดสินใจพลาด','คิดว่าเขาน่าจะทำอะไรที่สมเหตุสมผลกว่านี้','เข้าใจว่าทำไมเขาถึงรู้สึกและทำแบบนั้น'],
+['เพื่อนร่วมงานทำพลาดครั้งใหญ่','อยากรู้ก่อนว่าพลาดที่ขั้นตอนไหน','อยากรู้ก่อนว่าเขาเป็นยังไงบ้าง'],
+['ต้องเลือกเรื่องสำคัญของชีวิต','เทียบข้อดีข้อเสียทีละข้อ','ถามใจตัวเองว่าทางไหนตรงกับสิ่งที่ให้คุณค่า']],[
+['วางแผนไปเที่ยว','มีตารางของแต่ละวัน จองไว้ล่วงหน้า','จองแค่ตั๋วกับที่พัก ที่เหลือค่อยว่ากัน'],
+['งานที่มีกำหนดส่ง','ทยอยทำให้เสร็จก่อนเวลา','ไฟมาตอนใกล้ส่ง แล้วก็ทำทัน'],
+['แผนเปลี่ยนกะทันหัน','อยากรู้แผนใหม่ให้ชัดโดยเร็ว','ไม่เป็นไร บางทีก็สนุกดี'],
+['โต๊ะทำงานหรือไฟล์ในเครื่อง','ทุกอย่างมีที่ของมัน','วางตามที่ใช้ล่าสุด แต่รู้ว่าอยู่ไหน'],
+['เวลามีหลายตัวเลือก','เลือกให้จบไป จะได้เดินต่อ','เปิดไว้ก่อน เผื่อมีข้อมูลเพิ่ม'],
+['เช้าวันหยุดที่ไม่มีนัด','มีรายการในหัวแล้วว่าจะทำอะไรบ้าง','ตื่นมาแล้วค่อยดูว่าอยากทำอะไร'],
+['เริ่มงานชิ้นใหม่','วางขั้นตอนให้ครบก่อนลงมือ','ลงมือเลย แล้วปรับไประหว่างทาง'],
+['มีเรื่องต้องทำหลายอย่าง','ปิดทีละเรื่องแล้วค่อยเริ่มเรื่องใหม่','เปิดหลายเรื่องไว้ แล้วสลับไปมา'],
+['ไปซื้อของเข้าบ้าน','จดไว้แล้วซื้อตามรายการ','เดินดูไปเรื่อย ๆ เจออะไรน่าสนใจก็หยิบ']]];
+
+// n ชื่อ, t สรุป, s จุดแข็ง, w จุดที่ควรระวัง, k งาน, r ความสัมพันธ์, g ลองทำ
+const T={
+ISTJ:{n:'ผู้รักษาระบบ',t:'พูดแล้วทำ จำรายละเอียดได้แม่น และไม่สบายใจถ้างานค้าง คนรอบตัวมักวางใจให้คุณดูแลเรื่องที่พลาดไม่ได้',s:['รับผิดชอบจนจบ แม้ไม่มีใครตาม','ตรวจงานละเอียด เห็นจุดที่ไม่ตรงกัน','ใจเย็นเมื่อมีขั้นตอนชัดเจน'],w:['ปรับตัวช้าถ้าเปลี่ยนโดยไม่บอกเหตุผล','รับงานไว้เองเพราะไม่มั่นใจว่าคนอื่นจะทำครบ','ลืมบอกว่าเหนื่อย'],k:'งานที่มีมาตรฐานและวัดความถูกต้องได้ เช่น บัญชี ควบคุมคุณภาพ กฎหมาย ปฏิบัติการ',r:'แสดงความใส่ใจด้วยการทำให้ มากกว่าพูดหวาน การรักษาเวลาและคำพูดสำคัญกับคุณมาก',g:'เลือกงานหนึ่งชิ้นในสัปดาห์นี้แล้วส่งต่อให้คนอื่น โดยบอกแค่ผลลัพธ์ที่ต้องการ ไม่ต้องกำหนดวิธี'},
+ISFJ:{n:'ผู้ดูแลอยู่เงียบ ๆ',t:'จำได้ว่าใครแพ้อะไร ใครชอบแบบไหน และลงมือช่วยก่อนถูกขอ คุณทำให้คนรู้สึกว่ามีคนเห็นเขาอยู่',s:['ใส่ใจรายละเอียดของคน ไม่ใช่แค่ของงาน','อดทนและทำสม่ำเสมอ','รักษาสิ่งที่ดีอยู่แล้วไว้ได้'],w:['ปฏิเสธยาก จนรับเกินกำลัง','เก็บความน้อยใจไว้คนเดียว','ไม่ค่อยเล่าผลงานของตัวเอง'],k:'งานที่ได้ช่วยคนอย่างเป็นระบบ เช่น พยาบาล ครู ฝ่ายบุคคล ดูแลลูกค้า ธุรการ',r:'ซื่อสัตย์และผูกพันนาน ต้องการคนที่สังเกตเห็นสิ่งที่คุณทำและพูดขอบคุณออกมา',g:'ครั้งหน้าที่มีคนขอให้ช่วย ลองตอบว่า “ขอดูตารางก่อนนะ” แล้วค่อยตัดสินใจ'},
+INFJ:{n:'ผู้มองลึก',t:'อ่านบรรยากาศและแรงจูงใจของคนได้เร็ว แล้วเชื่อมเป็นภาพใหญ่ คุณอยากให้สิ่งที่ทำมีความหมายกับใครสักคนจริง ๆ',s:['จับสิ่งที่คนไม่ได้พูดออกมา','มองระยะยาวและเดินตามเป้าหมายที่เชื่อ','ให้คำแนะนำที่ตรงกับคนนั้น ๆ'],w:['คาดหวังกับตัวเองสูงจนล้า','ตีความมากกว่าที่อีกฝ่ายตั้งใจ','ถอยห่างเงียบ ๆ แทนการบอกว่าไม่พอใจ'],k:'งานที่ได้พัฒนาคนหรือสื่อสารความคิด เช่น ให้คำปรึกษา เขียน การศึกษา ออกแบบบริการ',r:'เปิดใจช้า แต่เปิดแล้วจริงจัง ชอบบทสนทนาลึกมากกว่าคุยเรื่องทั่วไป',g:'ก่อนสรุปว่าใครคิดอะไร ลองถามเขาตรง ๆ หนึ่งคำถาม'},
+INTJ:{n:'นักวางหมาก',t:'เห็นปลายทางก่อนแล้วค่อยย้อนกลับมาวางขั้นตอน คุณสนใจว่าอะไรได้ผลจริง มากกว่าว่าทำแบบเดิมกันมายังไง',s:['วางแผนระยะยาวและเผื่อทางหนีทีไล่','ตัดสิ่งที่ไม่จำเป็นออกได้เด็ดขาด','เรียนรู้เรื่องยากด้วยตัวเอง'],w:['ดูเย็นชาตอนกำลังคิด','หงุดหงิดกับขั้นตอนที่ไม่มีเหตุผล','ข้ามการอธิบาย เพราะคิดว่าชัดแล้ว'],k:'งานที่ได้ออกแบบระบบหรือกลยุทธ์ เช่น วิเคราะห์ วิศวกรรม วิจัย วางแผนธุรกิจ',r:'ให้ความสำคัญกับความจริงใจและพื้นที่ส่วนตัว ความห่วงใยของคุณมักมาในรูปทางแก้ปัญหา',g:'เวลาเสนอแผน ให้เล่าก่อนว่าคุณคิดมายังไง แล้วถามว่าใครเห็นช่องโหว่ตรงไหน'},
+ISTP:{n:'ช่างแก้ปัญหา',t:'อยากรู้ว่าของชิ้นนี้ทำงานยังไง แล้วก็ลงมือแกะดู คุณนิ่งในสถานการณ์ที่คนอื่นลน และพูดเมื่อมีเรื่องจะพูด',s:['แก้ปัญหาเฉพาะหน้าได้ดี','ใช้เครื่องมือและมือเก่ง','ไม่ตื่นตระหนก'],w:['เบื่อเร็วเมื่อปัญหาคลี่คลายแล้ว','ไม่บอกคนอื่นว่ากำลังทำอะไรอยู่','เลี่ยงข้อผูกมัดระยะยาว'],k:'งานที่ได้ลงมือและเห็นผลทันที เช่น ช่างเทคนิค ไอที วิศวกรภาคสนาม งานกู้ภัย',r:'ให้อิสระและต้องการอิสระ การทำอะไรด้วยกันสำคัญกว่าการคุยเรื่องความรู้สึกนาน ๆ',g:'ส่งข้อความอัปเดตสั้น ๆ ให้ทีมหรือคนใกล้ตัว ก่อนที่เขาจะต้องถาม'},
+ISFP:{n:'ศิลปินผู้รักอิสระ',t:'รับรู้สี เสียง และความรู้สึกได้ละเอียด ใช้ชีวิตตามสิ่งที่เชื่อโดยไม่ต้องประกาศ และไม่ชอบถูกบังคับหรือบังคับใคร',s:['มีรสนิยมและสังเกตความงามเล็ก ๆ','อ่อนโยน ไม่ตัดสินคน','อยู่กับปัจจุบันได้เต็มที่'],w:['เลี่ยงความขัดแย้งจนเรื่องค้าง','วางแผนไกล ๆ แล้วอึดอัด','รับคำวิจารณ์เป็นเรื่องส่วนตัว'],k:'งานที่มีอิสระและเห็นผลงานเป็นรูปธรรม เช่น ออกแบบ ถ่ายภาพ ทำอาหาร ดูแลสัตว์',r:'อบอุ่นแต่เงียบ แสดงออกด้วยการกระทำและของเล็ก ๆ ที่เลือกมาแล้ว',g:'เลือกเรื่องที่ค้างใจหนึ่งเรื่อง แล้วเขียนสิ่งที่อยากพูดออกมาก่อนไปคุย'},
+INFP:{n:'นักฝันผู้มีหลักยึด',t:'ข้างนอกดูสบาย ๆ แต่ข้างในชัดมากว่าอะไรถูกอะไรผิดสำหรับคุณ คุณมองเห็นว่าคนและโลกดีขึ้นได้อีกแค่ไหน',s:['เข้าใจคนที่ไม่เหมือนใคร','จินตนาการและการใช้ภาษาดี','ทุ่มเทกับสิ่งที่เชื่อ'],w:['คิดวนจนไม่ได้เริ่ม','เทียบความจริงกับภาพในใจแล้วผิดหวัง','ทำเรื่องจุกจิกได้ไม่นาน'],k:'งานที่ตรงกับคุณค่าของตัวเอง เช่น เขียน บำบัด งานสังคม ศิลปะ สอน',r:'มองหาความสัมพันธ์ที่เป็นตัวเองได้ ต้องการเวลาส่วนตัวแม้จะรักกันมาก',g:'ตั้งเวลา 15 นาทีแล้วทำฉบับร่างที่ไม่ต้องดี ของสิ่งที่คิดไว้นานแล้ว'},
+INTP:{n:'นักตั้งคำถาม',t:'ชอบแยกความคิดออกเป็นชิ้น ๆ แล้วดูว่าประกอบกันได้จริงไหม คำว่า “ก็เขาทำกันมาแบบนี้” ไม่เคยพอสำหรับคุณ',s:['วิเคราะห์ลึกและเห็นจุดที่ขัดกันเอง','เปิดรับความคิดใหม่ถ้ามีเหตุผล','อธิบายเรื่องซับซ้อนด้วยแบบจำลอง'],w:['คิดเพลินจนงานไม่เสร็จ','แก้คำพูดคนอื่นโดยไม่ได้ตั้งใจให้เจ็บ','ลืมเรื่องประจำวัน'],k:'งานที่ได้คิดโจทย์ยากอย่างอิสระ เช่น เขียนโปรแกรม วิจัย ข้อมูล ปรัชญา',r:'แสดงความสนใจด้วยคำถาม อาจต้องให้อีกฝ่ายบอกตรง ๆ ว่าต้องการอะไร',g:'กำหนดว่า “ดีพอ” คืออะไรก่อนเริ่มงาน แล้วหยุดเมื่อถึงจุดนั้น'},
+ESTP:{n:'นักลุยหน้างาน',t:'เห็นโอกาสตรงหน้าแล้วขยับทันที คุณเรียนรู้จากการลองมากกว่าอ่าน และทำให้สถานการณ์ที่ติดขัดเดินต่อได้',s:['ตัดสินใจเร็วภายใต้แรงกดดัน','เจรจาเก่ง อ่านคนตรงหน้าออก','มีพลังและกล้าลอง'],w:['เสี่ยงก่อนคิดถึงผลระยะยาว','เบื่อรายละเอียดและเอกสาร','พูดตรงจนคนตั้งตัวไม่ทัน'],k:'งานที่เปลี่ยนตลอดและได้เจอคน เช่น ขาย ผู้ประกอบการ อีเวนต์ กีฬา',r:'สนุก ชวนทำอะไรใหม่ ๆ และเคลียร์เรื่องตรงหน้าแล้วไปต่อ',g:'ก่อนตอบตกลงเรื่องใหญ่ ลองนึกว่าอีก 6 เดือนมันจะเป็นยังไง'},
+ESFP:{n:'ผู้สร้างสีสัน',t:'เข้ามาแล้วห้องสว่างขึ้น คุณอยู่กับปัจจุบัน ใส่ใจว่าคนตรงหน้าสนุกไหม และหาเรื่องดี ๆ ได้ในวันธรรมดา',s:['เข้ากับคนง่ายและเป็นกันเอง','ช่วยเหลือแบบลงมือทำทันที','ปรับตัวเก่ง'],w:['ผัดเรื่องน่าเบื่อหรือเรื่องหนักออกไป','ใช้จ่ายหรือรับนัดตามอารมณ์','เสียกำลังใจง่ายถ้าบรรยากาศตึง'],k:'งานที่ได้เจอผู้คนและเคลื่อนไหว เช่น บริการ บันเทิง ท่องเที่ยว สอนเด็ก',r:'ให้ความรักแบบเปิดเผย ชอบใช้เวลาด้วยกันและฉลองเรื่องเล็ก ๆ',g:'จัดเวลาสัปดาห์ละครึ่งชั่วโมงให้เรื่องที่ผัดไว้ แล้วให้รางวัลตัวเองหลังทำเสร็จ'},
+ENFP:{n:'ผู้จุดประกาย',t:'เห็นความเป็นไปได้ในทุกคนและทุกเรื่อง คุณเชื่อมคนกับไอเดียได้เร็ว และทำให้คนอื่นกล้าเริ่ม',s:['คิดนอกกรอบและเล่าให้คนอินได้','อบอุ่น เห็นศักยภาพของคน','เริ่มต้นสิ่งใหม่ได้ไว'],w:['เปิดหลายเรื่องจนปิดไม่ทัน','รับปากเพราะตื่นเต้น','อ่อนไหวเมื่อรู้สึกว่าไม่ถูกยอมรับ'],k:'งานที่ได้คิดใหม่และทำกับคน เช่น สื่อ การตลาด อบรม นวัตกรรม ชุมชน',r:'ให้พลังและกำลังใจเก่ง ต้องการคนที่ฟังความคิดฟุ้ง ๆ ของคุณได้โดยไม่รีบตัด',g:'เขียนทุกเรื่องที่เปิดค้างไว้ เลือกทำต่อแค่ 3 เรื่อง ที่เหลือพักอย่างเป็นทางการ'},
+ENTP:{n:'นักท้าทายไอเดีย',t:'สนุกกับการหามุมที่ยังไม่มีใครคิด คุณเถียงเพื่อทดสอบความคิด ไม่ใช่เพื่อเอาชนะคน แม้บางทีคนฟังจะแยกไม่ออก',s:['คิดเร็วและเชื่อมเรื่องไกลกันได้','ไม่กลัวตั้งคำถามกับของเดิม','แก้ปัญหาด้วยวิธีที่คาดไม่ถึง'],w:['เบื่อตอนต้องทำซ้ำหรือทำให้จบ','เล่นบทฝ่ายค้านผิดเวลา','ประเมินรายละเอียดต่ำไป'],k:'งานที่ได้คิดกลยุทธ์และทดลอง เช่น สตาร์ตอัป ที่ปรึกษา ผลิตภัณฑ์ โฆษณา',r:'ชอบคนที่เถียงกลับได้และไม่โกรธ การหยอกคือวิธีบอกว่าสนิท',g:'ก่อนแย้งใคร ให้บอกก่อนว่า “ขอลองแย้งเพื่อทดสอบไอเดียนะ”'},
+ESTJ:{n:'ผู้จัดการตัวจริง',t:'เห็นงานที่ไม่มีเจ้าของแล้วทนไม่ได้ คุณแบ่งหน้าที่ ตั้งกำหนดเวลา และทำให้เรื่องที่คุยกันกลายเป็นเรื่องที่เสร็จ',s:['จัดคนและงานให้เดินได้','ตัดสินใจชัดและรับผิดชอบผล','พูดตรง รักษามาตรฐาน'],w:['เร่งจนคนตามไม่ทัน','ยึดวิธีที่คุ้นเคย','มองข้ามความรู้สึกตอนงานรีบ'],k:'งานที่ต้องบริหารให้ได้ผล เช่น จัดการโครงการ ปฏิบัติการ ราชการ การเงิน',r:'มั่นคงและพึ่งพาได้ แสดงความรักด้วยการจัดการเรื่องต่าง ๆ ให้เรียบร้อย',g:'ในการประชุมครั้งหน้า ให้ทุกคนพูดก่อน แล้วคุณค่อยสรุปเป็นคนสุดท้าย'},
+ESFJ:{n:'ศูนย์กลางของกลุ่ม',t:'จำวันเกิดได้ รู้ว่าใครไม่ถูกกับใคร และทำให้ทุกคนมีที่นั่ง คุณดูแลกลุ่มด้วยการจัดการที่จับต้องได้',s:['สร้างบรรยากาศที่คนรู้สึกเป็นส่วนหนึ่ง','จัดงานและประสานงานดี','รักษาคำพูดและธรรมเนียม'],w:['กังวลกับความเห็นคนอื่นมากไป','ช่วยแม้เขาไม่ได้ขอ','เลี่ยงเรื่องที่จะทำให้ใครไม่พอใจ'],k:'งานที่ได้ดูแลและประสานคน เช่น บุคคล การศึกษา สุขภาพ บริการลูกค้า อีเวนต์',r:'ทุ่มเทและแสดงออกชัด ต้องการได้ยินว่าสิ่งที่ทำมีค่า',g:'ถามก่อนช่วยว่า “อยากให้ช่วยแบบไหน หรือแค่อยากเล่า”'},
+ENFJ:{n:'ผู้ผลักดันคน',t:'มองเห็นว่าแต่ละคนไปได้ไกลแค่ไหน แล้วช่วยพาไป คุณพูดให้คนต่างความเห็นหันมามองเป้าหมายเดียวกันได้',s:['สื่อสารและโน้มน้าวด้วยความเข้าใจ','รวมคนให้ทำเรื่องเดียวกัน','ใส่ใจการเติบโตของคนอื่น'],w:['แบกปัญหาของทุกคนไว้เอง','ผิดหวังเมื่อคนไม่เปลี่ยนตามที่หวัง','ลืมถามตัวเองว่าต้องการอะไร'],k:'งานที่ได้นำและพัฒนาคน เช่น สอน โค้ช สื่อสารองค์กร งานชุมชน บริหารทีม',r:'ให้มากและใส่ใจมาก ต้องการความสัมพันธ์ที่อีกฝ่ายถามไถ่กลับบ้าง',g:'เว้นหนึ่งเย็นต่อสัปดาห์ที่ไม่ต้องดูแลใครเลย'},
+ENTJ:{n:'ผู้นำทัพ',t:'เห็นว่าควรไปทางไหนแล้วก็เริ่มจัดกำลังคน คุณชอบเป้าหมายใหญ่ ปัญหายาก และคนที่กล้าเห็นต่างด้วยเหตุผล',s:['วางกลยุทธ์และทำให้เกิดขึ้นจริง','ตัดสินใจเด็ดขาด','ดึงศักยภาพของทีมออกมา'],w:['ใจร้อนกับคนที่ช้ากว่า','ทำให้การคุยกลายเป็นการประเมิน','พักไม่เป็น'],k:'งานที่ได้กำหนดทิศทาง เช่น ผู้บริหาร ที่ปรึกษา ผู้ประกอบการ กฎหมาย',r:'จริงจังและอยากเติบโตไปด้วยกัน อาจต้องเตือนตัวเองว่าคนรักไม่ใช่โครงการ',g:'วันนี้ชมใครสักคนเรื่องความพยายาม โดยไม่ต่อท้ายด้วยข้อเสนอแนะ'}};
+const ALL=Object.keys(T);
+const FN={Se:'รับรู้สิ่งตรงหน้าและตอบสนองไว',Si:'เทียบกับประสบการณ์และรายละเอียดที่จำไว้',Ne:'แตกความเป็นไปได้ออกไปหลายทาง',Ni:'จับแนวโน้มแล้วสรุปเป็นภาพเดียว',Te:'จัดระบบให้เกิดผลที่วัดได้',Ti:'ตรวจว่าหลักคิดสอดคล้องกันจริงไหม',Fe:'ดูแลความรู้สึกและบรรยากาศของกลุ่ม',Fi:'ยึดคุณค่าที่ตัวเองเชื่อ'};
+const OPP={S:'N',N:'S',T:'F',F:'T',e:'i',i:'e'};
+const stack=c=>{const ex=c[3]=='J'?c[2]:c[1],inn=c[3]=='J'?c[1]:c[2],d=c[0]=='E'?ex+'e':inn+'i',a=c[0]=='E'?inn+'i':ex+'e',o=f=>OPP[f[0]]+OPP[f[1]];return[d,a,o(a),o(d)]};
+
+// ภาพผู้อยู่อาศัยในแต่ละห้อง: ทรงผม, สีผม, สีผิว, สีเสื้อ, แว่น, ของประจำตัว
+const K='#2b1410',R='#d63b2a',G='#0b6a6e',Y='#ffb81f',W='#fff';
+const PROP={
+king:`<path d="M11 1h2v3h3v2h-3v3c4 0 7 2 7 5l-3 5H7l-3-5c0-3 3-5 7-5V6H8V4h3z" fill="${K}"/><path d="M5 20h14v3H5z" fill="${K}"/>`,
+bulb:`<circle cx="12" cy="9" r="7.500" fill="${W}" stroke="${K}" stroke-width="1.500"/><path d="M9 11l3-4 3 4" fill="none" stroke="${R}" stroke-width="1.600"/><path d="M9 17h6v3H9zM10 21h4v2h-4z" fill="${K}"/>`,
+flag:`<path d="M5 24V1" stroke="${K}" stroke-width="2"/><path d="M6 2h16l-4 5 4 5H6z" fill="${R}"/>`,
+talk:`<path d="M1 2h14v9H7l-3 4v-4H1z" fill="${G}"/><path d="M9 13h14v8h-2v3l-4-3H9z" fill="${R}"/>`,
+candle:`<path d="M8 11h8v11H8z" fill="${W}"/><path d="M5 21h14v3H5z" fill="${G}"/><path d="M12 0c4 5 4 8 0 10-4-2-4-5 0-10z" fill="${R}"/>`,
+quill:`<path d="M22 1C11 2 6 9 5 17c9 0 15-6 17-16z" fill="${G}"/><path d="M2 24L16 8" stroke="${K}" stroke-width="1.600"/>`,
+heart:`<path d="M12 22C4 16 1 12 1 7.500a5.500 5.500 0 0 1 11-1.500 5.500 5.500 0 0 1 11 1.500C23 12 20 16 12 22z" fill="${R}"/>`,
+balloon:`<ellipse cx="12" cy="9" rx="8" ry="9" fill="${R}"/><ellipse cx="9" cy="6" rx="2" ry="3" fill="#ff9c86"/><path d="M12 18c-3 4 3 6 0 12" fill="none" stroke="${K}" stroke-width="1.200"/>`,
+clock:`<circle cx="12" cy="12" r="10" fill="${W}" stroke="${K}" stroke-width="2"/><path d="M12 5v7l5 3" fill="none" stroke="${R}" stroke-width="2"/>`,
+tea:`<path d="M2 11h15v4a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7z" fill="${G}"/><path d="M17 12h2a3 3 0 0 1 0 6h-3" fill="none" stroke="${G}" stroke-width="2"/><path d="M7 8c-2-3 2-4 0-7M12 8c-2-3 2-4 0-7" fill="none" stroke="${K}" stroke-width="1.300"/>`,
+clip:`<path d="M3 3h18v21H3z" fill="${G}"/><path d="M5 6h14v16H5z" fill="${W}"/><path d="M8 1h8v5H8z" fill="${K}"/><path d="M7 11l2 2 3-4M7 17l2 2 3-4M14 11h4M14 17h4" fill="none" stroke="${R}" stroke-width="1.500"/>`,
+cake:`<path d="M2 13h20v10H2z" fill="${W}"/><path d="M2 13h20v3c-2 3-4 3-5 0-1 3-4 3-5 0-1 3-4 3-5 0-1 3-4 3-5 0z" fill="${R}"/><path d="M12 6v7" stroke="${G}" stroke-width="2"/><path d="M12 0c2 3 2 5 0 6-2-1-2-3 0-6z" fill="${R}"/>`,
+wrench:`<path d="M16 1a6.500 6.500 0 0 0-6 9L1 19l4 4 9-9a6.500 6.500 0 0 0 9-6l-4 3-4-1-1-4z" fill="${G}"/>`,
+paint:`<path d="M12 2C5 2 1 7 1 12s5 10 10 10c3 0 2-3 3-5s8 0 9-5C23 6 18 2 12 2z" fill="${W}" stroke="${K}" stroke-width="1.200"/><circle cx="7" cy="8" r="2" fill="${R}"/><circle cx="13" cy="6" r="2" fill="${G}"/><circle cx="18" cy="10" r="2" fill="${Y}"/><circle cx="6" cy="14" r="2" fill="${K}"/>`,
+bolt:`<path d="M15 0L3 14h7L8 24l13-15h-8z" fill="${R}"/>`,
+note:`<path d="M8 3l14-3v17a4 3.200 0 1 1-2.500-3V6L10.500 8v12a4 3.200 0 1 1-2.500-3z" fill="${K}"/>`};
+const cap='M13 45c-2-11 4-17 13-17s15 6 13 17c-1-5-3-8-6-9-7 2-15 1-20 9z',fr='M14 45c0-9 5-14 12-14s12 5 12 14c-6-1-10-4-12-8-2 4-6 7-12 8z';
+const HAIR=[['',cap],['M11 60V43c0-10 6-16 15-16s15 6 15 16v17z',fr],['M26 16a7 7 0 1 1 0 14 7 7 0 1 1 0-14z',cap],['M10 76V44c0-11 6-17 16-17s16 6 16 17v32z',fr],
+['M12 50a6 6 0 0 1-1-10 7 7 0 0 1 6-11 8 8 0 0 1 16-1 7 7 0 0 1 8 11 6 6 0 0 1-1 11z','M15 41c3-6 7-7 11-7s8 1 11 7c-7-3-15-3-22 0z'],['','M13 42c0-9 5-14 13-14s13 5 13 14zM36 39h12v4H36z']];
+const P={ISTJ:[0,K,'#e2a878','#0b6a6e',1,'clock'],ISFJ:[1,'#5b2c1a','#f0bf94','#f26a4f',0,'tea'],INFJ:[3,K,'#d9986a','#7a2f4b',0,'candle'],INTJ:[0,'#3b2a26','#f0bf94','#2b1410',1,'king'],
+ISTP:[5,'#0b6a6e','#c98555','#8c5a34',0,'wrench'],ISFP:[2,'#8c4a24','#f0bf94','#ffb81f',0,'paint'],INFP:[4,'#6e3218','#e2a878','#4f8c91',0,'quill'],INTP:[4,K,'#d9986a','#d64f36',1,'bulb'],
+ESTP:[5,R,'#d9986a','#fff',0,'bolt'],ESFP:[3,'#a33a22','#f0bf94','#ffb81f',0,'note'],ENFP:[4,'#c2571f','#f0bf94','#0b6a6e',0,'balloon'],ENTP:[0,'#6e3218','#c98555','#ffb81f',0,'talk'],
+ESTJ:[1,K,'#e2a878','#2b1410',0,'clip'],ESFJ:[2,K,'#d9986a','#f26a4f',0,'cake'],ENFJ:[1,'#8c4a24','#c98555','#0b6a6e',0,'heart'],ENTJ:[2,'#3b2a26','#e2a878','#7a2f4b',0,'flag']};
+const who=c=>{const[h,hc,sk,sh,gl,p]=P[c],[b,f]=HAIR[h];return`<svg viewBox="0 0 60 78" class="who" style="--d:-${(ALL.indexOf(c)*.37).toFixed(2)}s" aria-hidden="true"><path d="M0 0h60v78H0z" fill="none"/>${b?`<g class="hd"><path d="${b}" fill="${hc}"/></g>`:''}<path d="M4 78c0-13 8-18 17-19h10c9 1 17 6 17 19z" fill="${sh}"/><path d="M19 60l7 6 7-6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linejoin="round"/><path d="M21 52h10v9a5 4 0 0 1-10 0z" fill="${sk}"/><g class="hd"><circle cx="26" cy="45" r="11.500" fill="${sk}"/><path d="${f}" fill="${hc}"/><path d="M18 37q4-3 9-3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.600" stroke-linecap="round"/><circle cx="19.500" cy="50" r="2" fill="#ff7a6b" opacity=".45"/><circle cx="32.500" cy="50" r="2" fill="#ff7a6b" opacity=".45"/><g class="ey"><ellipse cx="22" cy="46" rx="1.500" ry="2" fill="${K}"/><ellipse cx="30" cy="46" rx="1.500" ry="2" fill="${K}"/><circle cx="22.600" cy="45.200" r=".6" fill="#fff"/><circle cx="30.600" cy="45.200" r=".6" fill="#fff"/></g><path d="M23 50.500c2 2 4 2 6 0" fill="none" stroke="${K}" stroke-width="1.200" stroke-linecap="round"/>${gl?`<g fill="none" stroke="${K}" stroke-width="1"><circle cx="21.500" cy="46" r="3.500"/><circle cx="30.500" cy="46" r="3.500"/><path d="M25 46h2"/></g>`:''}</g><g class="pr"><g transform="translate(38 13) scale(.8)">${PROP[p]}</g></g></svg>`};
+
+const st={view:'home',mode:'f',pos:0,ans:{},see:'INFP'};let lock=0;
+const save=()=>{try{localStorage.setItem('p16v1',JSON.stringify(st))}catch{}};
+const list=()=>{const n=st.mode=='s'?5:9,o=[];for(let i=0;i<n;i++)for(let a=0;a<4;a++)o.push([(a+i)%4,i]);return o};
+const id=q=>q[0]+'-'+q[1],flip=q=>(q[0]+q[1])%2;
+const done=()=>list().filter(q=>st.ans[id(q)]).length;
+const sums=()=>{const s=[0,0,0,0];for(const q of list())s[q[0]]+=st.ans[id(q)]||0;return s};
+const mine=()=>sums().map((v,a)=>AX[a][v>0?0:1]).join('');
+const tone=p=>p<60?'ใกล้กึ่งกลาง':p<75?'ค่อนข้างชัด':'ชัดมาก';
+
+$('wins').innerHTML=ALL.map(c=>`<button class="win" data-c="${c}" aria-label="อ่านแบบ ${c} ${T[c].n}"><span class="hole">${who(c)}<i></i><i></i></span><b>${c}</b></button>`).join('');
+$('chips').innerHTML=ALL.map(c=>`<button data-c="${c}">${c}</button>`).join('');
+
+function house(){
+  const N=list().length,n=done(),s=sums();let open=new Set(ALL);
+  if(st.view!='home'){const sc=c=>s.reduce((t,v,a)=>t+(c[a]==AX[a][0]?v:-v),0),k=Math.max(1,16-Math.floor(15*n/N));open=new Set([...ALL].sort((x,y)=>sc(y)-sc(x)).slice(0,k))}
+  for(const b of $('wins').children){b.classList.toggle('shut',!open.has(b.dataset.c));b.disabled=st.view=='quiz'}
+}
+function reader(){
+  const c=st.see,t=T[c],li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>',own=st.view=='result'&&c==mine();
+  for(const b of [...$('chips').children,...$('wins').children])b.setAttribute('aria-pressed',b.dataset.c==c&&(st.view!='quiz'));
+  $('readT').textContent=own?'อ่านเรื่องของคุณ':'รู้จักทั้ง 16 แบบ';
+  $('card').innerHTML=`<div class="big">${who(c)}</div><div class="txt"><div><p class="code">${c}</p><h2>${t.n}</h2></div><p class="lead">${t.t}</p>
+<div class="two"><div><h3>จุดแข็ง</h3>${li(t.s)}</div><div><h3>จุดที่ควรระวัง</h3>${li(t.w)}</div><div><h3>งานที่มักเข้ากัน</h3><p>${t.k}</p></div><div><h3>กับคนใกล้ตัว</h3><p>${t.r}</p></div></div>
+<div class="two"><div style="grid-column:1/-1"><h3>ลองทำสัปดาห์นี้</h3><p>${t.g}</p></div></div>
+<div><h3>วิธีคิด เรียงจากที่ใช้คล่องที่สุดไปน้อยที่สุด</h3><ol class="fn">${stack(c).map(f=>`<li><b>${f}</b>${FN[f]}</li>`).join('')}</ol></div></div>`;
+}
+function quiz(){
+  const L=list(),q=L[st.pos],[s,a,b]=Q[q[0]][q[1]],f=flip(q),v=st.ans[id(q)];
+  $('count').textContent=`ข้อ ${st.pos+1} จาก ${L.length}`;$('fill').style.width=done()/L.length*100+'%';
+  $('prog').setAttribute('aria-valuemax',L.length);$('prog').setAttribute('aria-valuenow',done());
+  $('stem').textContent=s;$('optA').textContent=f?b:a;$('optB').textContent=f?a:b;
+  [3,1,-1,-3].forEach((x,i)=>$('scale').children[i].setAttribute('aria-pressed',v===(f?-x:x)));
+  $('back').style.visibility=st.pos?'visible':'hidden';$('next').hidden=!v;$('next').textContent=done()==L.length?'ดูผล':'ข้อถัดไป';
+}
+function result(){
+  const c=mine(),s=sums(),max=list().length/4*3,near=[];
+  $('rcode').textContent=c;$('rname').textContent=T[c].n;
+  $('bars').innerHTML=s.map((v,a)=>{const p=Math.round(50+50*Math.abs(v)/max),l=v>0,[x,y]=AX[a];
+    if(p<60)near.push(a);
+    return`<div class="ax"><span class="${l?'':'off'}"><b>${x}</b> ${l?p:100-p}%</span><div role="img" aria-label="${l?x:y} ${p}% ${tone(p)}"><i style="${l?'right':'left'}:50%;width:${p-50}%"></i></div><span class="${l?'off':''}">${l?100-p:p}% <b>${y}</b></span></div>`}).join('');
+  $('near').innerHTML=near.length?`<p>มิติ ${near.map(a=>AX[a][0]+'/'+AX[a][1]).join(' และ ')} ของคุณใกล้กึ่งกลาง ลองอ่านแบบข้างเคียงด้วย แล้วดูว่าอันไหนตรงกว่า</p><div class="row">${near.map(a=>{const k=c.slice(0,a)+(c[a]==AX[a][0]?AX[a][1]:AX[a][0])+c.slice(a+1);return`<button class="alt" data-c="${k}">${k} ${T[k].n}</button>`}).join('')}</div>`:'';
+  $('more').hidden=st.mode!='s';$('copy').className=st.mode=='s'?'alt':'go';$('copied').textContent='';
+}
+function draw(){
+  $('app').dataset.view=st.view;for(const v of['home','quiz','result'])$(v).hidden=st.view!=v;
+  const n=done(),N=list().length;$('resumeRow').hidden=!n;
+  $('resume').textContent=n==N?`ดูผลล่าสุดของคุณ ${mine()}`:`ทำต่อจากที่ค้างไว้ ตอบแล้ว ${n} จาก ${N} ข้อ`;
+  if(st.view=='quiz')quiz();if(st.view=='result')result();
+  house();reader();save();
+}
+const top0=()=>scrollTo({top:0});
+function go(v){st.view=v;if(v=='result')st.see=mine();draw();top0();if(v=='result')$('rcode').focus({preventScroll:true})}
+function start(m){st.mode=m;st.ans={};st.pos=0;go('quiz')}
+function fresh(){const L=list(),i=L.findIndex(q=>!st.ans[id(q)]);if(i<0)return go('result');st.pos=i;go('quiz')}
+function step(){const L=list();if(done()==L.length)return go('result');st.pos=st.pos+1<L.length?st.pos+1:L.findIndex(q=>!st.ans[id(q)]);draw()}
+function pick(i){
+  if(lock)return;const q=list()[st.pos],x=[3,1,-1,-3][i];st.ans[id(q)]=flip(q)?-x:x;lock=1;draw();
+  const all=done()==list().length,last=st.pos==list().length-1;
+  setTimeout(()=>{lock=0;if(st.view!='quiz')return;if(all&&!last){st.pos++;draw()}else step()},220);
+}
+function show(c,jump){st.see=c;reader();save();try{location.hash=c.toLowerCase()}catch{}if(jump)$('card').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+
+$('startF').onclick=()=>start('f');$('startS').onclick=()=>start('s');$('resume').onclick=fresh;
+$('quit').onclick=()=>go('home');$('back').onclick=()=>{if(st.pos&&!lock){st.pos--;draw()}};$('next').onclick=()=>{if(!lock)step()};
+[...$('scale').children].forEach((b,i)=>b.onclick=()=>pick(i));
+$('again').onclick=()=>{st.ans={};st.pos=0;go('home')};$('edit').onclick=()=>{st.pos=0;go('quiz')};
+$('more').onclick=()=>{st.mode='f';fresh()};
+$('wins').onclick=$('near').onclick=e=>{const b=e.target.closest('[data-c]');if(b)show(b.dataset.c,1)};
+$('chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b)show(b.dataset.c)};
+$('copy').onclick=async()=>{
+  const c=mine(),max=list().length/4*3,txt=`ผลแบบทดสอบบุคลิกภาพ 16 แบบของฉัน: ${c} ${T[c].n}\n`+sums().map((v,a)=>`${AX[a][v>0?0:1]} ${Math.round(50+50*Math.abs(v)/max)}%`).join(' · ');
+  try{await navigator.clipboard.writeText(txt);$('copied').textContent='คัดลอกแล้ว วางในแชตได้เลย'}catch{$('copied').textContent=txt}
+};
+addEventListener('keydown',e=>{if(st.view!='quiz'||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if('1234'.includes(e.key)&&e.key)pick(+e.key-1);else if(e.key=='ArrowLeft'||e.key=='Backspace')$('back').click()});
+const fromHash=()=>{const c=location.hash.slice(1).toUpperCase();return T[c]?c:null};
+addEventListener('hashchange',()=>{const c=fromHash();if(c&&c!=st.see&&st.view!='quiz'){st.see=c;reader();$('card').scrollIntoView()}});
+
+function boot(d){
+  let o=d&&d.ans?d:null;const hot=!!o;
+  if(!o)try{o=JSON.parse(localStorage.getItem('p16v1'))}catch{}
+  if(o&&o.ans){st.mode=o.mode=='s'?'s':'f';for(const q of list())if([3,1,-1,-3].includes(o.ans[id(q)]))st.ans[id(q)]=o.ans[id(q)];
+    if(T[o.see])st.see=o.see;
+    if(hot){st.pos=Math.min(Math.max(o.pos|0,0),list().length-1);if(o.view=='quiz'||(o.view=='result'&&done()==list().length))st.view=o.view}}
+  const c=fromHash();if(c)st.see=c;draw();if(c&&!hot)$('card').scrollIntoView();
+}
+const h=window.claude?.hot;h?.snapshot?.(()=>st);
+h?.ready?h.ready(boot):boot(h?.data);
+}
+</script>
+</body>
+</html>
